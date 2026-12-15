@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hotel-bookings-analysis"
+version = "1.0.0"
+description = "Exploratory analysis and dashboard of 119k hotel bookings: cancellations, pricing and seasonality"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.1", "numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.8", "seaborn>=0.13", "jupyter>=1.0", "nbconvert>=7.0"]
+app = ["streamlit>=1.33", "plotly>=5.18"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
